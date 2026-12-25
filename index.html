@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Die App laedt nur eigene Dateien und spricht nur mit sich selbst und mit Google Drive. Kein fremdes Skript, kein anderes Ziel. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; connect-src 'self' https://www.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sortument</title>
+<meta name="description" content="Private Dokumenten-Ablage">
+<meta name="theme-color" content="#0b0906">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sortument">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="design.css">
+<script src="design.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Bildchen (einmal hier, ueberall benutzt) -->
+<svg class="vorrat" aria-hidden="true" focusable="false">
+  <symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></symbol>
+  <symbol id="i-abgleich" viewBox="0 0 24 24"><path d="M4.5 11a7.6 7.6 0 0 1 13.4-4.2L20 9"/><path d="M20 4.5V9h-4.5"/><path d="M19.5 13a7.6 7.6 0 0 1-13.4 4.2L4 15"/><path d="M4 19.5V15h4.5"/></symbol>
+  <symbol id="i-regler" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-zurueck" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+  <symbol id="i-zu" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-ordner" viewBox="0 0 24 24"><path d="M3 7.5a1.5 1.5 0 0 1 1.5-1.5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 9.7v7.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-blatt" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="i-hoch" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.4 3.8 3.8 0 0 1 18.4 18"/><path d="M12 20v-7.5M9 15.2l3-3 3 3"/></symbol>
+  <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.3-2.9 7.7-7 9.8-4.1-2.1-7-5.5-7-9.8V5.8z"/><path d="M9 12l2.2 2.2L15 10.4"/></symbol>
+  <symbol id="i-tonne" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V5h5v2M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></symbol>
+  <symbol id="i-kette" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1.2-1.2"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-wolke" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.9a3.8 3.8 0 0 1-.2 7.6z"/></symbol>
+  <symbol id="i-speicher" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-pinsel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.8" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 20.5c-1.5 0-2-1-1.5-2.2.6-1.5 2-1.8 3.500-1.800H16a4.500 4.500 0 0 0 4.500-4.500"/></symbol>
+  <symbol id="i-lupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.500v5M8.500 11h5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.500v2.500H14zM18 18h2v2h-2zM18 14h2M14 19.500h1.500"/></symbol>
+  <symbol id="i-kein-netz" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96M9.300 6.200A6 6 0 0 1 18 10.900a3.800 3.800 0 0 1 1.800 6.700M4 4l16 16"/></symbol>
+  <symbol id="i-unten" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.700v.2"/></symbol>
+</svg>
+
+<noscript><p style="padding:24px">Sortument braucht JavaScript. Bitte im Browser einschalten.</p></noscript>
+
+<!-- Startbild, solange der Bestand entschluesselt wird -->
+<div id="lade" class="lade" role="status" aria-label="Sortument startet">
+  <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect class="l1" x="6" y="6" width="52" height="52" rx="14"/><path class="l2" d="M22 16h14l8 8v22a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2z"/><path class="l3" d="M36 16v8h8"/><path class="l3" d="M26 33.500l4.500 4.500 8-9"/></svg>
+  <b>Sortument</b>
+</div>
+
+<!-- ============ Hauptansicht ============ -->
+<div id="app" class="app" hidden>
+  <section id="links" class="links" aria-label="Dokumente">
+    <header class="kopf">
+      <label class="suchfeld">
+        <svg class="ic" aria-hidden="true"><use href="#i-suche"/></svg>
+        <input id="suche" type="search" placeholder="Suchen: Absender, Wort, Betrag" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Dokumente durchsuchen">
+        <button id="sucheLeer" type="button" class="leeren" aria-label="Suche leeren" hidden><svg class="ic" aria-hidden="true"><use href="#i-zu"/></svg></button>
+      </label>
+      <div id="personen" class="wahl" role="group" aria-label="Für wen" hidden></div>
+      <div id="themen" class="chips" role="group" aria-label="Thema"></div>
+    </header>
+
+    <div id="rolle" class="rolle">
+      <div id="zieh" class="zieh" aria-hidden="true"><svg class="ic"><use href="#i-abgleich"/></svg><span>Zum Abgleichen ziehen</span></div>
+      <div id="hinweis"></div>
+      <div id="wartend"></div>
+      <div id="liste" aria-live="polite"></div>
+    </div>
+
+    <nav class="leiste" aria-label="Aktionen">
+      <button id="standBtn" type="button" class="lknopf"><svg class="ic" aria-hidden="true"><use href="#i-abgleich"/></svg><span>Abgleichen</span></button>
+      <div class="mitte"><button id="scanBtn" type="button" class="rund" aria-label="Scannen: Papier fotografieren"><svg class="ic" aria-hidden="true"><use href="#i-kamera"/></svg></button></div>
+      <button id="einstBtn" type="button" class="lknopf"><svg class="ic" aria-hidden="true"><use href="#i-regler"/></svg><span>Einstellungen</span></button>
+    </nav>
+  </section>
+
+  <section id="rechts" class="rechts" aria-label="Dokument">
+    <div id="dokLeer" class="leerbild">
+      <svg class="ic gross" aria-hidden="true"><use href="#i-blatt"/></svg>
+      <b>Kein Dokument offen</b>
+      <p>Tippe links auf ein Dokument, dann siehst du es hier.</p>
+    </div>
+    <article id="dok" class="dok" hidden>
+      <header class="balken">
+        <button id="dokZu" type="button" class="kreis" aria-label="Zurück zur Liste"><svg class="ic" aria-hidden="true"><use href="#i-zurueck"/></svg></button>
+        <h2 id="dokTitel"></h2>
+      </header>
+      <div id="dokInhalt" class="dokinhalt"></div>
+    </article>
+  </section>
+</div>
+
+<!-- ============ Einrichtung (erster Start) und neu koppeln ============ -->
+<div id="einrichtung" class="voll einrichtung" hidden>
+  <div class="ekarte">
+    <button id="einZu" type="button" class="kreis ezu" aria-label="Schließen" hidden><svg class="ic" aria-hidden="true"><use href="#i-zu"/></svg></button>
+    <div class="marke">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect class="l1" x="6" y="6" width="52" height="52" rx="14"/><path class="l2" d="M22 16h14l8 8v22a2 2 0 0 1-2 2H22a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2z"/><path class="l3" d="M36 16v8h8"/><path class="l3" d="M26 33.500l4.500 4.500 8-9"/></svg>
+      <b>Sortument</b>
+    </div>
+    <div id="einPunkte" class="punkte" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <section id="ein1" class="eschritt">
+      <h1>Willkommen</h1>
+      <p>Papier fotografieren, der PC sortiert, hier findest du alles wieder. Zuerst: Wie soll dieses Handy heißen?</p>
+      <label class="feld"><span>Name von diesem Handy</span>
+        <input id="einName" type="text" maxlength="30" placeholder="z. B. Mein Handy" autocomplete="off" enterkeyhint="next"></label>
+      <div class="eunten"><button id="einWeiter1" type="button" class="haupt">Weiter</button></div>
+    </section>
+
+    <section id="ein2" class="eschritt" hidden>
+      <h1>Mit dem PC koppeln</h1>
+      <p>Am PC zeigt Sortument einen QR-Code. Halte die Kamera darauf. Damit bekommt dieses Handy den Schlüssel für eure Dokumente.</p>
+      <div id="qrBox" class="qrbox" hidden>
+        <video id="qrVideo" playsinline muted></video>
+        <i class="rahmen" aria-hidden="true"></i>
+        <span id="qrText">Kamera auf den QR-Code halten</span>
+      </div>
+      <button id="qrStart" type="button" class="haupt"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>QR-Code scannen</button>
+      <button id="testKoppeln" type="button" class="zweit" hidden>Test-Kopplung</button>
+      <details class="klapp" id="koppelKlapp">
+        <summary>Text eintippen<svg class="ic" aria-hidden="true"><use href="#i-unten"/></svg></summary>
+        <label class="feld"><span>Koppel-Text vom PC oder vom Notfall-Ausdruck</span>
+          <textarea id="koppelText" rows="3" placeholder="SORTUMENT1:…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label>
+        <button id="koppelOk" type="button" class="zweit">Koppeln</button>
+      </details>
+      <p id="koppelFehler" class="fehlertext" role="alert" hidden></p>
+    </section>
+
+    <section id="ein3" class="eschritt" hidden>
+      <h1>Mit Google verbinden</h1>
+      <p id="ein3Text"></p>
+      <p id="ein3Fehler" class="fehlertext" role="alert" hidden></p>
+      <div class="eunten">
+        <button id="einGoogle" type="button" class="haupt">Mit Google verbinden</button>
+        <button id="einSpaeter" type="button" class="zweit">Später</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ Scannen ============ -->
+<div id="scan" class="voll scan" hidden>
+  <section id="scanOrdner" class="sblatt">
+    <header class="balken">
+      <button id="scanZu" type="button" class="kreis" aria-label="Abbrechen"><svg class="ic" aria-hidden="true"><use href="#i-zu"/></svg></button>
+      <h2>Wo liegt das Papier?</h2>
+    </header>
+    <div class="sinhalt">
+      <p>Wähle den Ordner, in dem das Original steckt. Das gilt für alle Blätter dieser Runde.</p>
+      <div id="ordnerChips" class="chips umbruch" role="group" aria-label="Ordner"></div>
+      <label id="ordnerNeuFeld" class="feld" hidden><span>Name vom neuen Ordner</span>
+        <input id="ordnerNeu" type="text" maxlength="40" placeholder="z. B. Ordner 3" autocomplete="off" enterkeyhint="go"></label>
+    </div>
+    <div class="sunten"><button id="scanLos" type="button" class="haupt"><svg class="ic" aria-hidden="true"><use href="#i-kamera"/></svg>Kamera starten</button></div>
+  </section>
+
+  <section id="scanKamera" class="skamera" hidden>
+    <div class="sucher">
+      <video id="scanVideo" playsinline muted></video>
+      <img id="scanTestbild" alt="" hidden>
+      <div id="scanKeine" class="keine" hidden>
+        <svg class="ic gross" aria-hidden="true"><use href="#i-kamera"/></svg>
+        <b id="scanKeineTitel">Keine Kamera</b>
+        <p id="scanKeineText"></p>
+        <ol id="scanKeineWeg" hidden></ol>
+        <button id="scanKeineNochmal" type="button" class="zweit klein" hidden>Nochmal versuchen</button>
+        <p id="scanKeineGalerie" class="galerie" hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Die Knöpfe unten öffnen so lange die Kamera-App vom Handy. Manche Handys legen das Foto dabei auch in die Galerie. Ist dort eine Foto-Sicherung an (zum Beispiel Google Fotos), landet es unverschlüsselt in der Cloud. Sieh danach in der Galerie nach und lösche es dort.</span></p>
+      </div>
+      <i id="blitz" class="blitz" aria-hidden="true"></i>
+    </div>
+    <div class="soben">
+      <span class="marke-ordner"><svg class="ic" aria-hidden="true"><use href="#i-ordner"/></svg><b id="scanOrdnerName"></b></span>
+      <label id="testDateiFeld" class="testdatei" hidden>Foto aus Datei<input id="testDatei" type="file" accept="image/*"></label>
+    </div>
+    <div class="sfuss">
+      <div id="scanLetzte" class="letzte" hidden>
+        <img id="scanMini" alt="Letztes Foto">
+        <span><b id="scanZaehler"></b><small id="scanInfo">gespeichert</small></span>
+        <button id="scanNochmal" type="button" class="zweit klein">Nochmal</button>
+      </div>
+      <div id="scanErst" class="erst">
+        <button id="scanKnipsen" type="button" class="knips" aria-label="Foto machen"><i></i></button>
+        <span id="scanErstText">Erstes Blatt fotografieren</span>
+      </div>
+      <div id="scanWahl" class="zwei" hidden>
+        <p>Nächstes Blatt hinlegen, dann tippen. Der Knopf macht sofort das Foto.</p>
+        <button id="scanSeite" type="button" class="sknopf"><i class="ring" aria-hidden="true"></i><b>Nächste Seite</b><small>gleiches Dokument</small></button>
+        <button id="scanDok" type="button" class="sknopf betont"><i class="ring" aria-hidden="true"></i><b>Nächstes Dokument</b><small>etwas Neues beginnt</small></button>
+      </div>
+      <button id="scanFertig" type="button" class="zweit fertig">Fertig</button>
+    </div>
+    <input id="scanDatei" type="file" accept="image/*" capture="environment" hidden>
+  </section>
+</div>
+
+<!-- ============ Einstellungen ============ -->
+<div id="einst" class="voll einst" hidden>
+  <div class="eblatt">
+    <header class="balken">
+      <button id="einstZu" type="button" class="kreis" aria-label="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-zurueck"/></svg></button>
+      <h2>Einstellungen</h2>
+    </header>
+    <div class="einhalt">
+      <section class="karte">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-handy"/></svg>Dieses Handy</h3>
+        <label class="feld"><span>Name</span><input id="geraetName" type="text" maxlength="30" autocomplete="off" enterkeyhint="done"></label>
+        <p class="leise">Der Name steht später an jedem Dokument, das du hier fotografierst.</p>
+      </section>
+      <section class="karte">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-kette"/></svg>Kopplung mit dem PC</h3>
+        <p id="koppelStand"></p>
+        <button id="koppelNeu" type="button" class="zweit">Neu koppeln</button>
+        <p id="unlesbarStand" class="warnung" hidden></p>
+        <button id="unlesbarBtn" type="button" class="zweit" hidden>Nicht lesbare Aufnahmen löschen</button>
+      </section>
+      <section class="karte">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-wolke"/></svg>Google Drive</h3>
+        <p id="googleStand"></p>
+        <button id="googleBtn" type="button" class="zweit">Mit Google verbinden</button>
+      </section>
+      <section class="karte">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-speicher"/></svg>Speicher im Handy</h3>
+        <p id="speicherStand">Wird gemessen …</p>
+        <div class="balkenmass" aria-hidden="true"><i id="speicherMass"></i></div>
+        <p id="speicherDauer"></p>
+        <button id="speicherBtn" type="button" class="zweit" hidden>Dauerhaft speichern</button>
+        <p id="warteStand"></p>
+        <p class="leise">Ehrlich gesagt: Wenn du im Browser „Browserdaten löschen“ wählst, ist diese App leer. Deine Dokumente sind dann nicht weg. Du koppelst neu, und die App lädt alles wieder aus Google Drive. Nur Fotos, die noch nicht hochgeladen waren, gehen dabei verloren.</p>
+      </section>
+      <section class="karte">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-pinsel"/></svg>Aussehen</h3>
+        <p>Farben der App wechseln.</p>
+        <button id="designBtn" type="button" class="zweit">Design</button>
+      </section>
+      <section class="karte">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Über die App</h3>
+        <p id="appStand"></p>
+        <button id="installBtn" type="button" class="zweit" hidden>App auf den Startbildschirm</button>
+        <a id="datenschutzLink" class="zweit" href="datenschutz.html">Datenschutz</a>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Seite gross ansehen ============ -->
+<div id="lupe" class="voll lupe" hidden>
+  <div id="lupeBuehne" class="buehne"><img id="lupeBild" alt="" draggable="false"></div>
+  <header class="lkopf">
+    <button id="lupeZu" type="button" class="kreis" aria-label="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-zu"/></svg></button>
+    <span id="lupeZahl"></span>
+  </header>
+  <button id="lupeVor" type="button" class="kreis lpfeil links" aria-label="Seite davor"><svg class="ic" aria-hidden="true"><use href="#i-zurueck"/></svg></button>
+  <button id="lupeNach" type="button" class="kreis lpfeil rechts" aria-label="Nächste Seite"><svg class="ic" aria-hidden="true"><use href="#i-weiter"/></svg></button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ Rueckfrage (z. B. vor dem Tausch des Schluessels) ============ -->
+<dialog id="frage" class="frage" aria-labelledby="frageTitel">
+  <h2 id="frageTitel"></h2>
+  <div id="frageText"></div>
+  <div class="fknoepfe">
+    <button id="frageNein" type="button" class="haupt">Abbrechen</button>
+    <button id="frageJa" type="button" class="zweit"></button>
+  </div>
+</dialog>
+
+<script src="einstellung.js"></script>
+<script src="kern.js"></script>
+<script src="speicher.js"></script>
+<script src="krypto.js"></script>
+<script src="ablage.js"></script>
+<script src="suche.js"></script>
+<script src="kamera.js"></script>
+<script src="abgleich.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

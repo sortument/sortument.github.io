@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de" class="lesen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sortument – Datenschutz</title>
+<meta name="theme-color" content="#0b0906">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="design.css">
+<script src="design.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg class="vorrat" aria-hidden="true" focusable="false">
+  <symbol id="i-zurueck" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-wolke" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 10.900a3.800 3.800 0 0 1-.2 7.600z"/></symbol>
+  <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M4 8h3l1.600-2.500h6.800L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.600"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3l7 2.800v5.400c0 4.300-2.900 7.700-7 9.800-4.100-2.100-7-5.500-7-9.800V5.800z"/><path d="M9 12l2.200 2.200L15 10.400"/></symbol>
+  <symbol id="i-tonne" viewBox="0 0 24 24"><path d="M5 7h14M9.500 7V5h5v2M7 7l1 12.500h8L17 7M10.500 11v5M13.500 11v5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.700v.2"/></symbol>
+</svg>
+<main>
+  <a class="zurueck" href="./"><svg class="ic" aria-hidden="true"><use href="#i-zurueck"/></svg>Zur App</a>
+  <h1>Datenschutz</h1>
+  <p class="klein">Stand: 25. Dezember 2026</p>
+  <p>Sortument ist eine private Dokumenten-Ablage für einen einzelnen Haushalt. Die App ist kein Dienst für die Öffentlichkeit. Es gibt keine Registrierung und kein Konto beim Betreiber dieser Seite.</p>
+
+  <section>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-schild"/></svg>Kurz gesagt</h2>
+    <ul>
+      <li>Die App läuft vollständig in deinem Browser. Es gibt keinen eigenen Server, keine Werbung, keine Auswertung, keine Cookies.</li>
+      <li>Die App lädt nur ihre eigenen Dateien. Sie lädt kein Skript von Google oder von anderen.</li>
+      <li>Die App tauscht Daten nur mit zwei Stellen aus: mit der Adresse, von der sie kommt (GitHub Pages), und mit Google Drive (<code>www.googleapis.com</code>). Zum Anmelden leitet sie dich außerdem einmal auf die Anmeldeseite von Google (<code>accounts.google.com</code>).</li>
+      <li>Die Seite wird über GitHub Pages ausgeliefert. Beim Abruf sieht GitHub technisch bedingt deine IP-Adresse.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-handy"/></svg>Was auf deinem Gerät liegt</h2>
+    <ul>
+      <li><b>Verschlüsselt</b> im Speicher des Browsers (AES-256): die Angaben und der erkannte Text zu jedem Dokument, die Seiten und Vorschaubilder, deine eigenen Aufnahmen, bis der PC sie einsortiert hat, und die Namen deiner Ordner.</li>
+      <li><b>Der Schlüssel</b> liegt so im Browser, dass ihn auch die App selbst nicht auslesen oder anzeigen kann. Er wird nie hochgeladen.</li>
+      <li><b>Nicht verschlüsselt</b> im Speicher des Browsers: der Name, den du dem Gerät gibst, Zeitpunkte (zum Beispiel vom letzten Abgleich), die Nummer des Schlüssels und zu jedem Eintrag eine zufällige Kennung mit Zustand und Zeit. Daraus lässt sich kein Inhalt eines Dokuments lesen.</li>
+      <li>Welches Farb-Design du gewählt hast, merkt sich der Browser ebenfalls unverschlüsselt.</li>
+      <li>Das Verzeichnis für die Suche entsteht bei jedem Start neu und liegt nur im Arbeitsspeicher. Es wird nicht gespeichert.</li>
+      <li>Damit die App ohne Netz startet, hält der Browser eine Kopie der App-Dateien vor. Dokumente sind darin nicht enthalten.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-wolke"/></svg>Verbindung mit Google</h2>
+    <ul>
+      <li>Zum Verbinden schickt dich die App auf die Anmeldeseite von Google. Dort meldest du dich an und stimmst zu. Danach leitet Google dich zurück zur App. Dein Passwort sieht die App nie.</li>
+      <li>Bei der Rückkehr bekommt die App ein Zugriffs-Zeichen. Es steht kurz in der Adresszeile und wird von der App sofort daraus entfernt. Es gilt etwa eine Stunde und liegt nur im Kurzzeit-Speicher dieses einen Tabs, nicht im dauerhaften Speicher der App.</li>
+      <li>Die App bittet nur um ein einziges Recht: Dateien in Google Drive zu sehen und zu ändern, die mit ihr selbst angelegt wurden (<code>drive.file</code>). Andere Dateien in deinem Drive, Mails, Kontakte oder dein Profil sieht sie nicht.</li>
+      <li>In Google Drive liegen ausschließlich verschlüsselte Dateien mit zufälligen Namen. Google kann den Inhalt nicht lesen.</li>
+      <li>Die Daten aus deinem Google-Konto gehen an niemanden weiter, werden nicht verkauft, nicht für Werbung und nicht zum Trainieren von KI-Modellen benutzt.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-kamera"/></svg>Fotos und Kamera</h2>
+    <ul>
+      <li>Die App fotografiert mit der Kamera im Browser. Sie legt das Foto nicht in die Galerie. Es wird verkleinert, dabei fallen Kamera-Angaben wie der Ort weg, und sofort verschlüsselt.</li>
+      <li>Nur wenn die Kamera im Browser gesperrt ist oder fehlt, öffnet die App ersatzweise die Kamera-App deines Handys. Manche Handys legen das Foto dann zusätzlich in die Galerie. Ist dort eine Foto-Sicherung eingeschaltet, kann es unverschlüsselt in einer Cloud landen. Die App weist an dieser Stelle darauf hin.</li>
+      <li>Das Lesen und Einsortieren der Fotos macht ein eigener PC im Haushalt. Er holt die verschlüsselten Dateien aus Google Drive und legt das Ergebnis verschlüsselt zurück. Auf diesem PC selbst liegen die Fotos, der erkannte Text und der Schlüssel unverschlüsselt. Er gehört zum Haushalt, und nichts davon verlässt ihn unverschlüsselt.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-tonne"/></svg>Löschen und Zugriff entziehen</h2>
+    <ul>
+      <li>Den Zugriff der App entfernst du jederzeit in deinem Google-Konto unter „Sicherheit“ bei den Verbindungen zu Apps und Diensten von Drittanbietern.</li>
+      <li>Die verschlüsselten Dateien löschst du, indem du den Ordner „Sortument“ in deinem Google Drive löschst.</li>
+      <li>Die Daten auf dem Gerät löschst du, indem du im Browser die Website-Daten dieser Seite löschst.</li>
+      <li>Was der PC im Haushalt gespeichert hat, bleibt dort, bis es am PC gelöscht wird.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>Fragen</h2>
+    <p>Der Quelltext der App ist öffentlich: <a href="https://github.com/sortument/sortument.github.io" rel="noopener noreferrer">github.com/sortument/sortument.github.io</a>. Fragen kannst du dort als „Issue“ stellen.</p>
+  </section>
+</main>
+</body>
+</html>
